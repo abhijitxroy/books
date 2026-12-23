@@ -79,9 +79,6 @@
 <script>
 const OWNER="abhijitxroy",REPO="books",BRANCH="main";
 const $=s=>document.querySelector(s);
-const catalogueOnly = [
-  {"title":"Influencing the Masses: The Psychological Techniques a Handful of People Use to Steer Billions of Minds","author":"Klaus Brenner","bengaliTitle":"","language":"English","category":"Mind","collection":"Mind","id":"","publishYear":"2026","detailsUrl":"https://www.amazon.com/dp/B0HFX3QK6K"}
-];
 let books=[];
 const titleCase=s=>s.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
 const clean=s=>s.replace(/\.pdf$/i,"").replace(/^\d{2}-/,"").replace(/[-_]/g," ").replace(/\s+/g," ").trim();
@@ -228,7 +225,22 @@ function highlightRow(row,q){[...row.cells].forEach(td=>{if(!td.classList.contai
 function localFilter(inp){const card=inp.closest(".category-card"),q=inp.value;let n=0;card.querySelectorAll("tbody tr").forEach(row=>{const ok=!q||score(row.dataset.text,q)>=.48;row.hidden=!ok;if(ok)n++;highlightRow(row,q)});card.querySelector(".local-count").textContent=n+" shown"}
 function sortTable(th){const table=th.closest("table"),idx=[...th.parentElement.children].indexOf(th),body=table.tBodies[0],asc=!th.classList.contains("asc");table.querySelectorAll("th").forEach(h=>h.classList.remove("asc","desc"));th.classList.add(asc?"asc":"desc");[...body.rows].sort((a,b)=>a.cells[idx].textContent.localeCompare(b.cells[idx].textContent,undefined,{numeric:true,sensitivity:"base"})*(asc?1:-1)).forEach(r=>body.appendChild(r))}
 function apply(){const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;let n=0;document.querySelectorAll(".category-card").forEach(card=>{let visible=0;card.querySelectorAll("tbody tr").forEach(row=>{const ok=(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&(!q||score(row.dataset.text,q)>=.48);row.hidden=!ok;if(ok){visible++;n++}highlightRow(row,q)});card.hidden=visible===0;card.querySelector(".local-count").textContent=visible+" shown"});$("#status").textContent=`Showing ${n} of ${books.length} books${q?" · fuzzy search active":""}`}
-async function init(){try{const url=`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;const res=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!res.ok)throw new Error("The public catalogue source could not be reached (HTTP "+res.status+").");const data=await res.json();if(data.truncated)throw new Error("The GitHub repository tree is truncated; not all PDF files can be indexed in one request.");books=(data.tree||[]).filter(x=>x.type==="blob"&&/\.pdf$/i.test(x.path)).map(x=>record(x.path)).concat(catalogueOnly);if(!books.length)throw new Error("No book entries were found.");render();$("#status").textContent=`Showing all ${books.length} books`}catch(e){$("#catalogue").innerHTML=`<div class="error"><strong>Catalogue could not load.</strong><br>${safe(e.message)}<br><br>Check your internet connection and reload this page.</div>`;$("#status").textContent="Source unavailable"}}
+async function readBookRecord(path){
+ const response=await fetch(pdfUrl(path));
+ if(!response.ok)throw new Error("Book record could not be loaded: "+path);
+ const info=await response.json();
+ if(typeof info.title!=="string"||!info.title.trim()||typeof info.author!=="string")throw new Error("Invalid book record: "+path);
+ const detailsUrl=new URL(info.detailsUrl);
+ if(detailsUrl.protocol!=="https:")throw new Error("Invalid book details link: "+path);
+ return {...record(path.replace(/\.book\.json$/i,".pdf")),title:info.title,author:info.author,language:info.language||"English",publishYear:info.publishYear||"",detailsUrl:detailsUrl.href};
+}
+async function loadBookRecords(tree){
+ const paths=tree.filter(file=>file.type==="blob"&&/\.book\.json$/i.test(file.path)).map(file=>file.path);
+ const records=await Promise.allSettled(paths.map(readBookRecord));
+ for(const result of records)if(result.status==="rejected")console.warn(result.reason);
+ return records.filter(result=>result.status==="fulfilled").map(result=>result.value);
+}
+async function init(){try{const url=`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;const res=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!res.ok)throw new Error("The public catalogue source could not be reached (HTTP "+res.status+").");const data=await res.json();if(data.truncated)throw new Error("The GitHub repository tree is truncated; not all PDF files can be indexed in one request.");books=(data.tree||[]).filter(x=>x.type==="blob"&&/\.pdf$/i.test(x.path)).map(x=>record(x.path)).concat(await loadBookRecords(data.tree||[]));if(!books.length)throw new Error("No book entries were found.");render();$("#status").textContent=`Showing all ${books.length} books`}catch(e){$("#catalogue").innerHTML=`<div class="error"><strong>Catalogue could not load.</strong><br>${safe(e.message)}<br><br>Check your internet connection and reload this page.</div>`;$("#status").textContent="Source unavailable"}}
 $("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";document.querySelectorAll(".local-search").forEach(i=>i.value="");apply()});
 init();
 </script>
