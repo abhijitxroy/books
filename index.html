@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dashboard" style="--glass-strength:45">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,25 +57,183 @@
  .search-panel .status{text-align:left}
 }
 
+/* Library appearance */
+:root {
+  --surface: var(--panel);
+  --input: #fff;
+  --row: #fafbfc;
+  --row-hover: #edf5fc;
+  --rim: #c9d7e6;
+  --subtle: #edf4fb;
+  --download: #287447;
+}
+:root[data-theme="dashboard"] {
+  color-scheme: dark;
+  --bg: #101828; --panel: #1b2536; --surface: #1b2536; --input: #131d2b;
+  --ink: #edf4ff; --muted: #b3c0d1; --line: #35465d; --rim: #40526b;
+  --accent: #85edf7; --nav: #101827; --row: #162134; --row-hover: #23344b;
+  --subtle: #203248; --download: #74f0a7;
+}
+:root[data-theme="dashboard"][data-background="deep-black"] {
+  --bg: #050507; --panel: #08090d; --surface: #08090d; --nav: #050507;
+  --input: #090c12; --row: #0c0e14; --row-hover: #171f2b; --subtle: #121824;
+  --line: #31343e; --rim: #414652;
+}
+[data-theme="dashboard"] body {
+  background: radial-gradient(ellipse at 65% 0%, #243957 0, transparent 48rem), var(--bg);
+}
+[data-theme="dashboard"][data-background="deep-black"] body { background: var(--bg); }
+[data-theme="dashboard"] :is(.card,.stat,.quick-panel,.search-line) {
+  background: color-mix(in srgb, var(--surface) calc(100% - var(--glass-strength,0) * .34%), transparent);
+}
+[data-theme="dashboard"] :is(.quick-panel,.search-line,.stat) {
+  backdrop-filter: blur(calc(var(--glass-strength, 0) * .15px));
+}
+:is(.card,.stat,.quick-panel) { border-color:var(--line) }
+[data-theme="dashboard"] :is(.action:hover,.icon-action:hover,.column-menu[open]>summary) {
+  border-color: var(--accent); background: var(--row-hover);
+}
+[data-theme="dashboard"] :is(.search-icon,.status,.row-index) { color:var(--muted); }
+[data-theme="dashboard"] :is(.book-title,.local-search,.filters select,#global-search,.column-options) {color:var(--ink)}
+[data-theme="dashboard"] :is(.local-search,.filters select,.column-options,.loading,.error) {
+  background:var(--input);border-color:var(--rim)
+}
+[data-theme="dashboard"] :is(.action,.icon-action,.column-menu>summary) {
+  color:var(--accent);background:var(--subtle);border-color:var(--rim)
+}
+[data-theme="dashboard"] .icon-action.download {color:var(--download)}
+[data-theme="dashboard"] .table th {background:var(--input);color:var(--muted)}
+[data-theme="dashboard"] .table tbody tr:nth-child(even) {background:var(--row)}
+[data-theme="dashboard"] .table tbody tr:hover {background:var(--row-hover)}
+[data-theme="dashboard"] :is(.back-link,.eyebrow) {color:var(--accent)}
+[data-theme="dashboard"] .stat:has(#book-total) {--stat-tone:#74f0a7}
+[data-theme="dashboard"] .stat:has(#category-total) {--stat-tone:#ffc187}
+[data-theme="dashboard"] .stat:has(#author-total) {--stat-tone:#85edf7}
+[data-theme="dashboard"] .stat {
+  --stat-fill: color-mix(in srgb,var(--stat-tone) 7%,var(--surface));
+  background:color-mix(in srgb,var(--stat-fill) calc(100% - var(--glass-strength,0) * .34%),transparent);
+  border-color:color-mix(in srgb,var(--stat-tone) 42%,var(--line));
+}
+[data-theme="dashboard"] .stat strong {color:var(--stat-tone)}
+[data-theme="dashboard"] .stat:hover {border-color:var(--stat-tone)}
+[data-theme="dashboard"] .nav-btn {color:var(--muted)}
+[data-theme="dashboard"] .nav-btn:is(:hover,.active) {
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 13%,var(--nav))
+}
+[data-theme="dashboard"] .nav-btn.active {box-shadow:inset -2px 0 var(--accent)}
+[data-theme="dashboard"] :is(.quick-card,.category-card) {--collection-tone:#85edf7}
+[data-theme="dashboard"] :is(.quick-card,.category-card):nth-child(4n+2) {--collection-tone:#74f0a7}
+[data-theme="dashboard"] :is(.quick-card,.category-card):nth-child(4n+3) {--collection-tone:#ffc187}
+[data-theme="dashboard"] :is(.quick-card,.category-card):nth-child(4n) {--collection-tone:#d5c6ff}
+[data-theme="dashboard"] .quick-card {
+  color:var(--collection-tone);border-color:color-mix(in srgb,var(--collection-tone) 40%,var(--line));
+  background:color-mix(in srgb,var(--collection-tone) 8%,var(--panel));box-shadow:none;
+}
+[data-theme="dashboard"] .quick-card:hover {background:color-mix(in srgb,var(--collection-tone) 16%,var(--panel));}
+[data-theme="dashboard"] .quick-card strong {
+  color:var(--collection-tone);background:color-mix(in srgb,var(--collection-tone) 14%,var(--panel));
+}
+[data-theme="dashboard"] .category-card .section-head h3 {color:var(--collection-tone);}
+[data-theme="dashboard"] :is(.quick-card,.action,.icon-action,.table-wrap,.column-menu>summary,.local-search,.filters select) {border-radius:4px}
+[data-theme="dashboard"] .quick-card strong {border-radius:4px;}
+[data-theme="dashboard"] .search-line {border-color:var(--rim);}
+.search-line:focus-within {outline:2px solid var(--accent);outline-offset:2px;}
+:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.appearance {display:flex;justify-content:flex-end;position:relative;margin-block-end:12px;z-index:22}
+.appearance button,.page-jump a,.collection-toggle {
+  display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;
+  border:1px solid var(--rim);border-radius:4px;background:var(--input);color:var(--accent);cursor:pointer;
+  box-shadow:none;
+}
+.appearance button:hover,.page-jump a:hover,.collection-toggle:hover {background:var(--subtle)}
+.appearance button svg,.page-jump svg,.collection-toggle svg {
+  width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
+}
+.appearance-panel {
+  position:absolute;inset:44px 0 auto auto;width:min(270px,100%);padding:10px 12px;background:var(--panel);
+  border:1px solid var(--rim);border-radius:6px;box-shadow:0 10px 26px #0003;
+}
+.appearance-panel h2 {font-size:13px;margin:0 0 7px}
+.theme-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 8px;padding:0;border:0;}
+.theme-options label {position:relative;cursor:pointer;min-width:0}
+.theme-options input {position:absolute;inset:0;opacity:0;cursor:inherit}
+.theme-options span {
+  display:block;padding:4px;text-align:center;white-space:nowrap;font-size:12px;
+  border:1px solid var(--line);border-radius:4px;
+}
+.theme-options input:checked + span {color:var(--accent);border-color:var(--accent);background:var(--subtle)}
+.theme-options input:focus-visible + span {outline:2px solid var(--accent);}
+.glass-switch,.glass-intensity-label {display:flex;align-items:center;gap:7px;font-size:12px;}
+.glass-intensity-label {justify-content:space-between;margin-top:6px}
+#glass-intensity {width:100%;accent-color:var(--accent);}
+.page-jump {gap:6px}
+.collection-toggle {display:none}
+.table-sort {background:none;border:none;color:inherit;padding:0;text-align:left;cursor:pointer;font:inherit;font-weight:inherit}
+.table th:has(.table-sort):after {content:none}
+.table-sort:after {content:" ↕";color:var(--muted)}
+th[aria-sort="ascending"] .table-sort:after {content:" ↑";color:var(--accent)}
+th[aria-sort="descending"] .table-sort:after {content:" ↓";color:var(--accent)}
+.table-sort:focus-visible {outline-offset:3px}
+.table-wrap:focus-visible {outline-offset:2px}
+#page-bottom {padding-bottom:60px}
+@media(max-width:620px) {
+  .sidebar {max-height:none;overflow:visible;}
+  .sidebar .brand {padding:14px 58px 14px 15px;}
+  .sidebar .nav-label,.sidebar #navigation {display:none;}
+  .sidebar.collections-open .nav-label {display:block;}
+  .sidebar.collections-open #navigation {display:block;max-height:250px;overflow:auto;}
+  .collection-toggle {position:absolute;display:inline-flex;top:12px;right:15px;}
+  .search-line {display:flex;}
+  .search-line input {margin:0;min-width:0;}
+  .search-line .action {padding-inline:9px;}
+  .page-jump a {width:36px;height:36px;}
+  .table-tools {gap:6px;}
+  .local-search {min-width:0;flex-basis:150px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto;}
+  :is(.quick-card,.stat-link,.search-line) {transition:none;}
+}
+
+
+@media(prefers-reduced-transparency:reduce) {
+  [data-theme="dashboard"] :is(.card,.stat,.quick-panel,.search-line) {
+    background:var(--surface);backdrop-filter:none;
+  }
+}
 </style>
 </head>
 <body>
 <div class="layout">
-<aside class="sidebar"><div class="brand"><h1>BOOKS LIBRARY</h1><p>Personal reading collection</p></div><div class="nav-label">Browse collections</div><div id="navigation"><button class="nav-btn active" data-category="">All books <span id="nav-total">—</span></button></div></aside>
+<aside class="sidebar"><div class="brand"><h1>BOOKS LIBRARY</h1><p>Personal reading collection</p></div><button type="button" class="collection-toggle" id="collections-toggle" aria-label="Collections" title="Collections" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button><div class="nav-label">Browse collections</div><div id="navigation"><button class="nav-btn active" data-category="">All books <span id="nav-total">—</span></button></div></aside>
 <main class="main"><div class="wrap" id="page-top">
+<div class="appearance">
+<button type="button" id="theme-toggle" aria-controls="appearance-panel" aria-expanded="false" aria-label="Appearance" title="Appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<div class="appearance-panel" id="appearance-panel" hidden>
+<h2>Appearance</h2>
+<fieldset class="theme-options" aria-label="Theme">
+<label><input type="radio" name="library-theme" value="dashboard" checked><span>Magic blue</span></label>
+<label><input type="radio" name="library-theme" value="black"><span>Black</span></label>
+<label><input type="radio" name="library-theme" value="white"><span>White</span></label>
+</fieldset>
+<label class="glass-switch"><input type="checkbox" id="glass-enabled" checked>Glass effect</label>
+<div class="glass-intensity-label"><label for="glass-intensity">Glass intensity</label><output id="glass-value" for="glass-intensity">45%</output></div>
+<input type="range" id="glass-intensity" min="0" max="100" value="45">
+</div></div>
 
-<section class="search-panel"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="global-search" type="search" autocomplete="off" placeholder="Search books, authors, IDs, collections… (typo-tolerant)"><button class="action" id="reset">Reset</button></div><div class="hint">Advanced search · typo-tolerant matching · yellow highlights · searches all collections</div><div class="filters"><label for="language">Language</label><select id="language"><option value="">All languages</option><option>Bengali</option><option>English</option><option>Sanskrit</option></select><label for="category">Collection</label><select id="category"><option value="">All collections</option></select><span class="status" id="status">Loading catalogue…</span></div></section>
+<section class="search-panel"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="global-search" aria-label="Search the library" type="search" autocomplete="off" placeholder="Search books, authors, IDs, collections… (typo-tolerant)"><button class="action" id="reset">Reset</button></div><div class="hint">Advanced search · typo-tolerant matching · yellow highlights · searches all collections</div><div class="filters"><label for="language">Language</label><select id="language"><option value="">All languages</option><option>Bengali</option><option>English</option><option>Sanskrit</option></select><label for="category">Collection</label><select id="category"><option value="">All collections</option></select><span class="status" id="status" role="status">Loading catalogue…</span></div></section>
 <div class="stats" id="dashboard">
 <a class="stat stat-link" href="#catalogue"><strong id="book-total">—</strong><span>Books catalogued · View catalogue</span></a>
 <a class="stat stat-link" href="#quick-navigation"><strong id="category-total">—</strong><span>Collections · Quick navigation</span></a>
-<a class="stat stat-link" href="#catalogue"><strong id="author-total">—</strong><span>Author names identified · Browse</span></a>
+<a class="stat stat-link" href="#catalogue"><strong id="author-total">—</strong><span>Books with an identified author</span></a>
 </div>
 <section class="quick-panel" id="quick-navigation"><div class="quick-head"><div><div class="eyebrow">QUICK NAVIGATION</div><h3>Explore the library</h3><p>Jump directly to a collection. Counts update from the live catalogue.</p></div><a class="back-link" href="#dashboard">Back to dashboard ↑</a></div><div id="quick-cards" class="quick-cards"><div class="loading">Preparing collections…</div></div></section>
 
 <div id="catalogue"><div class="loading">Loading book catalogue…</div></div>
+<div id="page-bottom"></div>
 
 </div></main></div>
-<div class="page-jump" aria-label="Page navigation"><a href="#page-top" title="Back to top">↑<span>Top</span></a><a href="#page-bottom" title="Go to bottom">↓<span>Bottom</span></a></div>
+<div class="page-jump" aria-label="Page navigation"><a href="#page-top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></a><a href="#page-bottom" title="Go to bottom" aria-label="Go to bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a></div>
 <script>
 const OWNER="abhijitxroy",REPO="books",BRANCH="main";
 const $=s=>document.querySelector(s);
@@ -194,7 +352,7 @@ function record(path){
  };
  const storyKey=String(title).toLowerCase().replace(/\.pdf$/i,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
  const bengaliTitle=language==="Bengali"?(kolkataBengaliTitles[titleKey]||classicsBengali[base.toLowerCase()]||bengaliTitles[bookId]||specialBengaliTitles[specialKey]||storiesBengaliTitles[storyKey]||(/sans?kir?ti/i.test(base)?"সংস্কৃতি":"")):"";
- return {title,author,bengaliTitle,language,category,collection,path,publishYear};
+ return {title,author,bengaliTitle,language,category,collection,path,publishYear,id:base.match(/^([A-Z]{3}-[A-Z]{2}-\d{3})\b/i)?.[1]||""};
 }
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function distance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[b.length]}
@@ -226,17 +384,27 @@ function render(){
  $("#category").innerHTML='<option value="">All collections</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join("");
  $("#navigation").innerHTML=`<button class="nav-btn active" data-category="">All books <span>${books.length}</span></button>`+cats.map(c=>`<button class="nav-btn" data-category="${safe(c)}">${safe(c)} <span>${books.filter(b=>b.category===c).length}</span></button>`).join("");
  $("#quick-cards").innerHTML=cats.map(c=>{const n=books.filter(b=>b.category===c).length,slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");return `<a class="quick-card" href="#collection-${safe(slug)}"><span>${safe(c)}</span><strong>${n}</strong></a>`}).join("");
- $("#catalogue").innerHTML=cats.map(c=>{const arr=books.filter(b=>b.category===c);const slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");const isStories=c==="Stories",hasBn=arr.some(b=>b.language==="Bengali"),offset=isStories?1:0;const colBn=2+offset,colAuthor=(hasBn?3:2)+offset,colLang=(hasBn?4:3)+offset,colCollection=(hasBn?5:4)+offset,colActions=(hasBn?6:5)+offset;return `<section class="card category-card" id="collection-${safe(slug)}" data-category="${safe(c)}"><div class="section-head"><div><div class="eyebrow">COLLECTION</div><h3>${safe(c)}</h3></div><span class="count">${arr.length} books</span></div><div class="table-tools"><input class="local-search" type="search" placeholder="Find within ${safe(c)}…"><span class="count local-count">${arr.length} shown</span><button class="action clear-local">Clear</button><details class="column-menu"><summary>Columns ▾</summary><div class="column-options"></div></details></div><div class="table-wrap"><table class="table"><thead><tr><th data-key="index" data-col="0">#</th>${isStories?'<th data-key="publishYear" data-col="1">Year (publish)</th>':''}<th data-key="title" data-col="${1+offset}">Book title</th>${hasBn?`<th data-key="bengaliTitle" data-col="${colBn}">বাংলা নাম</th>`:''}<th data-key="author" data-col="${colAuthor}">Author</th><th data-key="language" data-col="${colLang}">Language</th><th data-key="collection" data-col="${colCollection}">Collection</th><th data-col="${colActions}">PDF actions</th></tr></thead><tbody>${arr.map((b,rowIndex)=>`<tr data-language="${safe(b.language)}" data-text="${safe([b.title,b.publishYear,b.bengaliTitle,b.author,b.language,b.category,b.collection].join(" "))}"><td class="row-index" data-col="0">${String(rowIndex+1).padStart(3,"0")}</td>${isStories?`<td data-col="1">${safe(b.publishYear||"—")}</td>`:''}<td data-col="${1+offset}"><span class="book-title">${safe(b.title)}</span></td>${hasBn?`<td class="bn-text" lang="bn" data-col="${colBn}">${safe(b.bengaliTitle||"—")}</td>`:''}<td data-col="${colAuthor}">${safe(b.author||"—")}</td><td data-col="${colLang}">${safe(b.language)}</td><td data-col="${colCollection}">${safe(b.collection)}</td><td class="book-actions" data-col="${colActions}">${b.detailsUrl ? `<a class="action" href="${safe(b.detailsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Book details for ${safe(b.title)} (opens in a new tab)">Book details</a>` : actionIcons(b.path,b.title)}</td></tr>`).join("")}</tbody></table></div></section>`}).join("");
+ $("#catalogue").innerHTML=cats.map(c=>{const arr=books.filter(b=>b.category===c);const slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");const isStories=c==="Stories",hasBn=arr.some(b=>b.language==="Bengali"),offset=isStories?1:0;const colBn=2+offset,colAuthor=(hasBn?3:2)+offset,colLang=(hasBn?4:3)+offset,colCollection=(hasBn?5:4)+offset,colActions=(hasBn?6:5)+offset;return `<section class="card category-card" id="collection-${safe(slug)}" data-category="${safe(c)}"><div class="section-head"><div><div class="eyebrow">COLLECTION</div><h3>${safe(c)}</h3></div><span class="count">${arr.length} books</span></div><div class="table-tools"><input class="local-search" type="search" aria-label="Search within ${safe(c)}" placeholder="Find within ${safe(c)}…"><span class="count local-count">${arr.length} shown</span><button class="action clear-local">Clear</button><details class="column-menu"><summary>Columns ▾</summary><div class="column-options"></div></details></div><div class="table-wrap" tabindex="0" role="region" aria-label="${safe(c)} catalogue"><table class="table"><thead><tr><th data-key="index" data-col="0">#</th>${isStories?'<th data-key="publishYear" data-col="1">Year (publish)</th>':''}<th data-key="title" data-col="${1+offset}">Book title</th>${hasBn?`<th data-key="bengaliTitle" data-col="${colBn}">বাংলা নাম</th>`:''}<th data-key="author" data-col="${colAuthor}">Author</th><th data-key="language" data-col="${colLang}">Language</th><th data-key="collection" data-col="${colCollection}">Collection</th><th data-col="${colActions}">PDF actions</th></tr></thead><tbody>${arr.map((b,rowIndex)=>`<tr data-book-id="${safe(b.id)}" data-language="${safe(b.language)}" data-text="${safe([b.title,b.publishYear,b.bengaliTitle,b.author,b.language,b.category,b.collection,b.id].join(" "))}"><td class="row-index" data-col="0">${String(rowIndex+1).padStart(3,"0")}</td>${isStories?`<td data-col="1">${safe(b.publishYear||"—")}</td>`:''}<td data-col="${1+offset}"><span class="book-title">${safe(b.title)}</span></td>${hasBn?`<td class="bn-text" lang="bn" data-col="${colBn}">${safe(b.bengaliTitle||"—")}</td>`:''}<td data-col="${colAuthor}">${safe(b.author||"—")}</td><td data-col="${colLang}">${safe(b.language)}</td><td data-col="${colCollection}">${safe(b.collection)}</td><td class="book-actions" data-col="${colActions}">${b.detailsUrl ? `<a class="action" href="${safe(b.detailsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Book details for ${safe(b.title)} (opens in a new tab)">Book details</a>` : actionIcons(b.path,b.title)}</td></tr>`).join("")}</tbody></table></div></section>`}).join("");
  document.querySelectorAll(".local-search").forEach(inp=>inp.addEventListener("input",()=>localFilter(inp)));
  document.querySelectorAll(".clear-local").forEach(btn=>btn.addEventListener("click",()=>{const i=btn.parentElement.querySelector("input");i.value="";localFilter(i)}));
  document.querySelectorAll(".column-menu").forEach(menu=>{const table=menu.closest(".category-card").querySelector("table"),options=menu.querySelector(".column-options");[...table.tHead.rows[0].cells].forEach((th,index)=>{const label=th.textContent.trim()||`Column ${index+1}`,id=`col-${Math.random().toString(36).slice(2)}`;const item=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=true;check.dataset.col=String(index);check.id=id;item.htmlFor=id;item.append(check,document.createTextNode(label));options.append(item);check.addEventListener("change",()=>{table.querySelectorAll(`[data-col="${index}"]`).forEach(cell=>cell.hidden=!check.checked)})});menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll(".column-menu").forEach(other=>{if(other!==menu)other.open=false})})});
- document.querySelectorAll("th[data-key]").forEach(th=>th.addEventListener("click",()=>sortTable(th)));
+ document.querySelectorAll("th[data-key]").forEach(th=>{
+   const button=document.createElement("button");
+   button.type="button";button.className="table-sort";button.textContent=th.textContent;
+   th.replaceChildren(button);button.addEventListener("click",()=>sortTable(th));
+ });
  document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));$("#category").value=btn.dataset.category;apply();if(btn.dataset.category)document.querySelector(`.category-card[data-category="${CSS.escape(btn.dataset.category)}"]`)?.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}));
 }
 function highlightRow(row,q){[...row.cells].forEach(td=>{if(!td.classList.contains("book-actions")){const target=td.querySelector(".book-title")||td;target.innerHTML=markText(target.textContent,q)}})}
-function localFilter(inp){const card=inp.closest(".category-card"),q=inp.value;let n=0;card.querySelectorAll("tbody tr").forEach(row=>{const ok=!q||score(row.dataset.text,q)>=.48;row.hidden=!ok;if(ok)n++;highlightRow(row,q)});card.querySelector(".local-count").textContent=n+" shown"}
-function sortTable(th){const table=th.closest("table"),idx=[...th.parentElement.children].indexOf(th),body=table.tBodies[0],asc=!th.classList.contains("asc");table.querySelectorAll("th").forEach(h=>h.classList.remove("asc","desc"));th.classList.add(asc?"asc":"desc");[...body.rows].sort((a,b)=>a.cells[idx].textContent.localeCompare(b.cells[idx].textContent,undefined,{numeric:true,sensitivity:"base"})*(asc?1:-1)).forEach(r=>body.appendChild(r))}
-function apply(){const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;let n=0;document.querySelectorAll(".category-card").forEach(card=>{let visible=0;card.querySelectorAll("tbody tr").forEach(row=>{const ok=(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&(!q||score(row.dataset.text,q)>=.48);row.hidden=!ok;if(ok){visible++;n++}highlightRow(row,q)});card.hidden=visible===0;card.querySelector(".local-count").textContent=visible+" shown"});$("#status").textContent=`Showing ${n} of ${books.length} books${q?" · fuzzy search active":""}`}
+function localFilter(){apply()}
+function sortTable(th){const table=th.closest("table"),idx=[...th.parentElement.children].indexOf(th),body=table.tBodies[0],asc=!th.classList.contains("asc");table.querySelectorAll("th").forEach(h=>{h.classList.remove("asc","desc");h.removeAttribute("aria-sort")});th.classList.add(asc?"asc":"desc");th.setAttribute("aria-sort",asc?"ascending":"descending");[...body.rows].sort((a,b)=>a.cells[idx].textContent.localeCompare(b.cells[idx].textContent,undefined,{numeric:true,sensitivity:"base"})*(asc?1:-1)).forEach(r=>body.appendChild(r))}
+function matchesQuery(row,query){
+ const value=query.trim().normalize("NFC");
+ if(!value)return true;
+ if(/^[A-Z]{3}-[A-Z]{2}-\d{3}$/i.test(value))return row.dataset.bookId.toUpperCase()===value.toUpperCase();
+ return score(row.dataset.text.normalize("NFC"),value)>=.48;
+}
+function apply(){const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;let n=0;document.querySelectorAll(".category-card").forEach(card=>{let visible=0,baseVisible=0;const local=card.querySelector(".local-search").value;card.querySelectorAll("tbody tr").forEach(row=>{const base=(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&matchesQuery(row,q);const ok=base&&matchesQuery(row,local);row.hidden=!ok;if(base)baseVisible++;if(ok){visible++;n++}highlightRow(row,local||q)});card.hidden=baseVisible===0;card.querySelector(".local-count").textContent=visible+" shown"});$("#status").textContent=`Showing ${n} of ${books.length} books${q?" · fuzzy search active":""}`}
 async function readBookRecord(path){
  const response=await fetch(pdfUrl(path));
  if(!response.ok)throw new Error("Book record could not be loaded: "+path);
@@ -262,6 +430,59 @@ async function buildCatalogue(tree){
 }
 async function init(){try{const url=`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;const res=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!res.ok)throw new Error("The public catalogue source could not be reached (HTTP "+res.status+").");const data=await res.json();if(data.truncated)throw new Error("The GitHub repository tree is truncated; not all PDF files can be indexed in one request.");books=await buildCatalogue(data.tree||[]);if(!books.length)throw new Error("No book entries were found.");render();$("#status").textContent=`Showing all ${books.length} books`}catch(e){$("#catalogue").innerHTML=`<div class="error"><strong>Catalogue could not load.</strong><br>${safe(e.message)}<br><br>Check your internet connection and reload this page.</div>`;$("#status").textContent="Source unavailable"}}
 $("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";document.querySelectorAll(".local-search").forEach(i=>i.value="");apply()});
+const appearanceKey="books-library-appearance-v1";
+const appearance={theme:"dashboard",glass:true,intensity:45};
+try {
+  const saved=JSON.parse(localStorage.getItem(appearanceKey));
+  if(["dashboard","black","white"].includes(saved?.theme))appearance.theme=saved.theme;
+  if(typeof saved?.glass==="boolean")appearance.glass=saved.glass;
+  if(Number.isInteger(saved?.intensity)&&saved.intensity>=0&&saved.intensity<=100)appearance.intensity=saved.intensity;
+} catch {}
+const themeToggle=$("#theme-toggle"), appearancePanel=$("#appearance-panel");
+const glassEnabled=$("#glass-enabled"), glassIntensity=$("#glass-intensity");
+const themeOptions=[...document.querySelectorAll('input[name="library-theme"]')];
+function setAppearance(save=false){
+  const root=document.documentElement;
+  root.dataset.theme=appearance.theme==="white"?"white":"dashboard";
+  root.dataset.background=appearance.theme==="black"?"deep-black":"standard";
+  root.style.setProperty("--glass-strength",appearance.glass?appearance.intensity:0);
+  themeOptions.forEach(input=>{input.checked=input.value===appearance.theme;});
+  glassEnabled.checked=appearance.glass;
+  glassEnabled.disabled=appearance.theme==="white";
+  glassIntensity.value=appearance.intensity;
+  glassIntensity.disabled=!appearance.glass||appearance.theme==="white";
+  $("#glass-value").textContent=appearance.intensity+"%";
+  if(save){try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch{}}
+}
+function showAppearance(open){
+  appearancePanel.hidden=!open;
+  themeToggle.setAttribute("aria-expanded",String(open));
+}
+themeToggle.addEventListener("click",()=>showAppearance(appearancePanel.hidden));
+themeOptions.forEach(input=>input.addEventListener("change",()=>{if(input.checked){appearance.theme=input.value;setAppearance(true);}}));
+glassEnabled.addEventListener("change",()=>{appearance.glass=glassEnabled.checked;setAppearance(true);});
+glassIntensity.addEventListener("input",()=>{appearance.intensity=Number(glassIntensity.value);setAppearance(true);});
+document.addEventListener("click",event=>{
+  if(!appearancePanel.hidden&&!event.target.closest(".appearance"))showAppearance(false);
+});
+const collectionToggle=$("#collections-toggle"), sidebar=$(".sidebar");
+function showCollections(open){
+  collectionToggle.setAttribute("aria-expanded",String(open));
+  sidebar.classList.toggle("collections-open",open);
+}
+collectionToggle.addEventListener("click",()=>showCollections(!sidebar.classList.contains("collections-open")));
+$("#navigation").addEventListener("click",event=>{
+  if(event.target.closest(".nav-btn"))showCollections(false);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&!appearancePanel.hidden){showAppearance(false);themeToggle.focus();}
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+    event.preventDefault();$("#global-search").focus();
+  }
+});
+setAppearance();
+
+
 init();
 </script>
 </body></html>
