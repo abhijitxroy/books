@@ -245,3 +245,17 @@ body[data-library] .india-topic-reader>.open-btn{display:block;margin-inline-sta
  body[data-library="books"] .library-topbar{margin-bottom:13px}
  body[data-library="india"] .controls{grid-template-columns:1fr}
 }
+
+body[data-library="books"] .main>.library-topbar{
+ min-height:62px;margin:0;padding:0 30px;gap:15px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+}
+body[data-library="books"] .library-topbar .library-site-controls button{
+ width:36px;height:36px;justify-content:center;padding:0;
+}
+body[data-library="books"] .search-panel,
+body[data-library="books"] .search-panel .status{
+ background:transparent;border:0;box-shadow:none;
+}
+@media(max-width:768px){
+ body[data-library="books"] .main>.library-topbar{padding-inline:15px}
+}

@@ -228,13 +228,15 @@ th[aria-sort="descending"] .table-sort:after {content:" ↓";color:var(--accent)
   }
 }
 </style>
-<link rel="stylesheet" href="./foundation-library.css">
+<link rel="stylesheet" href="./foundation-library.css?v=books-topbar-1">
 </head>
 <body data-library="books">
 <div class="layout">
 <aside class="sidebar"><div class="brand"><h1>BOOKS LIBRARY</h1><p>Personal reading collection</p></div><button type="button" class="collection-toggle" id="collections-toggle" aria-label="Collections" title="Collections" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button><div class="nav-label">Browse collections</div><div id="navigation"><button class="nav-btn active" data-category="">All books <span id="nav-total">—</span></button></div></aside>
-<main class="main"><div class="wrap" id="page-top">
-<header class="library-topbar"><span>Books Library</span><div class="library-site-controls"><button type="button" id="quickGuideButton" aria-label="Quick tour" title="Quick tour" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4M8 14c0-2-2-3-2-6a6 6 0 1 1 12 0c0 3-2 4-2 6l-.5 1H8.5z"/></svg></button><button type="button" id="librarySettingsButton" aria-label="Settings" title="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button><button type="button" id="themeToggle" aria-label="Appearance" title="Appearance" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header><dialog id="appearancePanel" class="appearance-dialog" aria-labelledby="appearanceTitle">
+<main class="main" id="page-top">
+<header class="library-topbar"><span id="booksBreadcrumb">Books / Overview</span><div class="library-site-controls"><button type="button" id="quickGuideButton" aria-label="Quick tour" title="Quick tour" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-18a6 6 0 0 0-4 10.5c.7.6 1 1.3 1 2.5h6c0-1.2.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg></button><button type="button" id="librarySettingsButton" aria-label="Settings" title="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button><button type="button" id="themeToggle" aria-label="Appearance" title="Appearance" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header>
+<div class="wrap">
+<dialog id="appearancePanel" class="appearance-dialog" aria-labelledby="appearanceTitle">
 <header class="appearance-head"><h2 id="appearanceTitle">Appearance</h2><button type="button" id="closeAppearance" class="appearance-close" aria-label="Close appearance">×</button></header>
 <div class="appearance-preferences">
  <fieldset><legend>Content width</legend><div class="appearance-width"><button type="button" data-content-width="current"><strong>Current</strong><small>Comfortable page and reader width</small></button><button type="button" data-content-width="wide"><strong>Wide</strong><small>More room for pages and tables</small></button></div></fieldset>
@@ -465,6 +467,7 @@ function matchesQuery(row,query){
 }
 function apply(){
  const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;
+ $("#booksBreadcrumb").textContent="Books / "+(selectedCollection||(cat?$("#category").selectedOptions[0].textContent:"Overview"));
  $("#reset").disabled=!(q||lang||cat||selectedCollection);
  let count=0;
  for(const [card,{grid,rows}] of bookTables){
