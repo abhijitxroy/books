@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /catalogue.json
+---
+{"tree":[
+{%- assign separator = "" -%}
+{%- for file in site.static_files -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- assign suffix = file.path | downcase | slice: -10, 10 -%}
+  {%- if extension == ".pdf" or suffix == ".book.json" -%}
+    {{- separator -}}{"type":"blob","path":{{ file.path | remove_first: "/" | jsonify }}}
+    {%- assign separator = "," -%}
+  {%- endif -%}
+{%- endfor -%}
+]}
