@@ -426,6 +426,13 @@ function markText(raw,q){
  }
  return rendered+safe(text.slice(end));
 }
+// Treat title folders as catalogue metadata. Sidebar subsections group books by topic.
+function sidebarSubsection(category,collection){
+ const [group]=collection.split(" · ");
+ if(category==="Kolkata History"||category==="Stories")return group;
+ if(category==="Indian History")return "";
+ return collection;
+}
 function render(){
  const cats=[...new Set(books.map(b=>b.category))].sort();
  books.sort((a,b)=>(a.category+" "+a.collection+" "+a.title).localeCompare(b.category+" "+b.collection+" "+b.title,undefined,{numeric:true,sensitivity:"base"}));
@@ -434,8 +441,9 @@ function render(){
  $("#category").innerHTML='<option value="">All collections</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join("");
  $("#navigation").innerHTML=`<button class="nav-btn active" data-category="">All books <span>${books.length}</span></button>`+cats.map(c=>{
   const group=books.filter(b=>b.category===c),name=safe(c);
-  const childNames=[...new Set(group.map(b=>b.collection).filter(label=>label&&label!==c))].sort();
-  const overview=`<button class="nav-btn" data-category="${name}">${name} <span>${group.length}</span></button>`;
+  const childNames=[...new Set(group.map(b=>sidebarSubsection(c,b.collection)).filter(label=>label&&label!==c))].sort();
+  const label=childNames.length?"All titles":name;
+  const overview=`<button class="nav-btn" data-category="${name}" aria-label="${childNames.length?"All titles in "+name:name}">${label} <span>${group.length}</span></button>`;
   if(!childNames.length)return overview;
   return `<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3-2-6-3-9-3V4c3 0 6 1 9 3 3-2 6-3 9-3v14c-3 0-6 1-9 3Zm0 0V7"/></svg>${name}</summary><div class="library-branches">${overview}${childNames.map(label=>
    `<button class="nav-btn" data-category="${name}" data-book-collection="${safe(label)}">${safe(label)}</button>`
@@ -471,7 +479,7 @@ function apply(){
  $("#reset").disabled=!(q||lang||cat||selectedCollection);
  let count=0;
  for(const [card,{grid,rows}] of bookTables){
-  const shown=rows.filter(row=>(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&(!selectedCollection||row.dataset.collection===selectedCollection)&&matchesQuery(row,q));
+  const shown=rows.filter(row=>(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&(!selectedCollection||sidebarSubsection(card.dataset.category,row.dataset.collection)===selectedCollection)&&matchesQuery(row,q));
   card.hidden=!shown.length;
   grid.replaceRows(shown);
   count+=shown.length;
@@ -517,7 +525,7 @@ async function init(){
  }
 }
 
-$("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",!b.dataset.category));apply()});
+$("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value&&!b.dataset.bookCollection));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",!b.dataset.category));apply()});
 const collectionToggle=$("#collections-toggle"), sidebar=$(".sidebar");
 function showCollections(open){
   collectionToggle.setAttribute("aria-expanded",String(open));
