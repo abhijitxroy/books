@@ -228,26 +228,46 @@ th[aria-sort="descending"] .table-sort:after {content:" ↓";color:var(--accent)
   }
 }
 </style>
+<link rel="stylesheet" href="./foundation-library.css">
 </head>
-<body>
+<body data-library="books">
 <div class="layout">
 <aside class="sidebar"><div class="brand"><h1>BOOKS LIBRARY</h1><p>Personal reading collection</p></div><button type="button" class="collection-toggle" id="collections-toggle" aria-label="Collections" title="Collections" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button><div class="nav-label">Browse collections</div><div id="navigation"><button class="nav-btn active" data-category="">All books <span id="nav-total">—</span></button></div></aside>
 <main class="main"><div class="wrap" id="page-top">
-<div class="appearance">
-<button type="button" id="theme-toggle" aria-controls="appearance-panel" aria-expanded="false" aria-label="Appearance" title="Appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-<div class="appearance-panel" id="appearance-panel" hidden>
-<h2>Appearance</h2>
-<fieldset class="theme-options" aria-label="Theme">
-<label><input type="radio" name="library-theme" value="dashboard" checked><span>Magic blue</span></label>
-<label><input type="radio" name="library-theme" value="black"><span>Black</span></label>
-<label><input type="radio" name="library-theme" value="white"><span>White</span></label>
-</fieldset>
-<label class="glass-switch"><input type="checkbox" id="glass-enabled" checked>Glass effect</label>
-<div class="glass-intensity-label"><label for="glass-intensity">Glass intensity</label><output id="glass-value" for="glass-intensity">45%</output></div>
-<input type="range" id="glass-intensity" min="0" max="100" value="45">
-</div></div>
-
-<section class="search-panel"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="global-search" aria-label="Search the library" type="search" autocomplete="off" placeholder="Search books, authors, IDs, collections… (typo-tolerant)"><button class="action" id="reset" type="button" aria-label="Clear search and filters" title="Clear search and filters" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="hint">Advanced search · typo-tolerant matching · yellow highlights · searches all collections</div><div class="filters"><div class="filter-field"><label for="language">Language</label><select id="language"><option value="">All languages</option><option>Bengali</option><option>English</option><option>Sanskrit</option></select></div><div class="filter-field"><label for="category">Collection</label><select id="category"><option value="">All collections</option></select></div><span class="status" id="status" role="status">Loading catalogue…</span></div></section>
+<header class="library-topbar"><span>Books Library</span><div class="library-site-controls"><button type="button" id="quickGuideButton" aria-label="Quick tour" title="Quick tour" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4M8 14c0-2-2-3-2-6a6 6 0 1 1 12 0c0 3-2 4-2 6l-.5 1H8.5z"/></svg></button><button type="button" id="librarySettingsButton" aria-label="Settings" title="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button><button type="button" id="themeToggle" aria-label="Appearance" title="Appearance" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header><dialog id="appearancePanel" class="appearance-dialog" aria-labelledby="appearanceTitle">
+<header class="appearance-head"><h2 id="appearanceTitle">Appearance</h2><button type="button" id="closeAppearance" class="appearance-close" aria-label="Close appearance">×</button></header>
+<div class="appearance-preferences">
+ <fieldset><legend>Content width</legend><div class="appearance-width"><button type="button" data-content-width="current"><strong>Current</strong><small>Comfortable page and reader width</small></button><button type="button" data-content-width="wide"><strong>Wide</strong><small>More room for pages and tables</small></button></div></fieldset>
+ <fieldset><legend>Typography</legend><div class="appearance-fonts"><label>Font<select id="appearanceFont">
+ <option value="default">Default</option><option value="system">System sans</option><option value="inter">Inter</option><option value="roboto">Roboto</option>
+ </select></label><label>Text size<select id="appearanceFontSize"></select></label></div></fieldset>
+</div>
+<h3 id="appearanceThemesTitle">Theme</h3>
+<div class="appearance-themes" id="appearanceThemes" role="group" aria-labelledby="appearanceThemesTitle"></div>
+<section class="appearance-box appearance-glass" aria-label="Glass effects">
+ <label class="appearance-toggle"><strong>Glass effects</strong><span class="appearance-switch"><input type="checkbox" id="glassToggle" role="switch"><i aria-hidden="true"></i></span></label>
+ <label class="appearance-range" for="glassLevel">Glass transparency <output id="glassValue" for="glassLevel">45%</output></label>
+ <input type="range" id="glassLevel" min="0" max="100" value="45" aria-describedby="appearanceGlassHint">
+ <p id="appearanceGlassHint">0% is solid. This setting applies across themes.</p>
+</section>
+<p class="appearance-hint" id="appearanceSaveStatus" role="status">Saved in this browser.</p>
+<div class="appearance-import"><button type="button" id="importTheme">Import theme (.json)</button><button type="button" id="themeTemplate">Template</button><input type="file" id="themeFile" accept=".json,application/json" hidden></div>
+<p class="appearance-hint" id="appearanceImportStatus" role="status"></p>
+</dialog><section class="foundation-guide" id="quickGuideDialog" role="dialog" aria-label="Foundation quick tour" hidden>
+ <header><button type="button" id="quickGuideMove" aria-label="Move tour panel" title="Drag to move. Arrow keys move the panel and Home resets its position.">⠿</button><span id="quickGuideProgress"></span><button type="button" id="quickGuideClose" aria-label="Close tour" title="Close tour">×</button></header>
+ <div role="status"><h3 id="quickGuideTitle"></h3><p id="quickGuideText"></p></div>
+ <div class="guide-controls" role="group" aria-label="Tour controls">
+  <button type="button" id="quickGuideBack" aria-label="Back" title="Back">←</button>
+  <button type="button" id="quickGuidePlay" aria-label="Play" title="Play">▶</button>
+  <button type="button" id="quickGuideNext" aria-label="Next" title="Next">→</button>
+  <button type="button" id="quickGuideVoice" aria-label="Narration" aria-pressed="false" title="Read each step aloud"></button>
+  <select id="quickGuideJump" aria-label="Jump to a feature"></select>
+ </div>
+</section>
+<section class="search-panel"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="global-search" aria-label="Search the library" type="search" autocomplete="off" placeholder="Search books, authors, IDs, collections… (typo-tolerant)"><button class="action" id="reset" type="button" aria-label="Clear search and filters" title="Clear search and filters" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="hint">Advanced search · typo-tolerant matching · yellow highlights · searches all collections</div><div class="filters"><div class="filter-field"><label for="language">Language</label><select id="language"><option value="">All languages</option><option>Bengali</option><option>English</option><option>Sanskrit</option></select></div><div class="filter-field"><label for="category">Collection</label><select id="category"><option value="">All collections</option></select></div><span class="status" id="status" role="status">Loading catalogue…</span></div></section><div class="foundation-reset-strip" id="foundationTableResets" aria-label="Page controls">
+ <button type="button" data-page-reset="filters" title="Clear search and filters on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-3.6-6.7M20 4v7h-7"/></svg>Reset filters</button>
+ <button type="button" data-page-reset="view" title="Restore all table layouts on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9h16m-9 0v10"/></svg>Reset view</button>
+</div><span id="pageResetStatus" class="sr-only" role="status"></span>
 <div class="stats" id="dashboard">
 <a class="stat stat-link" href="#catalogue"><strong id="book-total">—</strong><span>Books catalogued · View catalogue</span></a>
 <a class="stat stat-link" href="#quick-navigation"><strong id="category-total">—</strong><span>Collections · Quick navigation</span></a>
@@ -260,6 +280,8 @@ th[aria-sort="descending"] .table-sort:after {content:" ↓";color:var(--accent)
 
 </div></main></div>
 <div class="page-jump" aria-label="Page navigation"><a href="#page-top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></a><a href="#page-bottom" title="Go to bottom" aria-label="Go to bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a></div>
+<script src="./foundation-tables.js"></script>
+<script src="./foundation-library.js"></script>
 <script>
 const OWNER="abhijitxroy",REPO="books",BRANCH="main";
 const $=s=>document.querySelector(s);
@@ -408,37 +430,59 @@ function render(){
 
  $("#book-total").textContent=books.length;$("#nav-total").textContent=books.length;$("#category-total").textContent=cats.length;$("#author-total").textContent=books.filter(b=>b.author).length;
  $("#category").innerHTML='<option value="">All collections</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join("");
- $("#navigation").innerHTML=`<button class="nav-btn active" data-category="">All books <span>${books.length}</span></button>`+cats.map(c=>`<button class="nav-btn" data-category="${safe(c)}">${safe(c)} <span>${books.filter(b=>b.category===c).length}</span></button>`).join("");
+ $("#navigation").innerHTML=`<button class="nav-btn active" data-category="">All books <span>${books.length}</span></button>`+cats.map(c=>{
+  const group=books.filter(b=>b.category===c),name=safe(c);
+  const childNames=[...new Set(group.map(b=>b.collection).filter(label=>label&&label!==c))].sort();
+  const overview=`<button class="nav-btn" data-category="${name}">${name} <span>${group.length}</span></button>`;
+  if(!childNames.length)return overview;
+  return `<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3-2-6-3-9-3V4c3 0 6 1 9 3 3-2 6-3 9-3v14c-3 0-6 1-9 3Zm0 0V7"/></svg>${name}</summary><div class="library-branches">${overview}${childNames.map(label=>
+   `<button class="nav-btn" data-category="${name}" data-book-collection="${safe(label)}">${safe(label)}</button>`
+  ).join("")}</div></details>`;
+ }).join("");
  $("#quick-cards").innerHTML=cats.map(c=>{const n=books.filter(b=>b.category===c).length,slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");return `<a class="quick-card" href="#collection-${safe(slug)}"><span>${safe(c)}</span><strong>${n}</strong></a>`}).join("");
- $("#catalogue").innerHTML=cats.map(c=>{const arr=books.filter(b=>b.category===c);const slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");const isStories=c==="Stories",hasBn=arr.some(b=>b.language==="Bengali"),offset=isStories?1:0;const colBn=2+offset,colAuthor=(hasBn?3:2)+offset,colLang=(hasBn?4:3)+offset,colCollection=(hasBn?5:4)+offset,colActions=(hasBn?6:5)+offset;return `<section class="card category-card" id="collection-${safe(slug)}" data-category="${safe(c)}"><div class="section-head"><div><div class="eyebrow">COLLECTION</div><h3>${safe(c)}</h3></div><span class="count">${arr.length} books</span></div><div class="table-tools"><input class="local-search" type="search" aria-label="Search within ${safe(c)}" placeholder="Find within ${safe(c)}…"><span class="count local-count">${arr.length} shown</span><button class="action clear-local">Clear</button><details class="column-menu"><summary>Columns ▾</summary><div class="column-options"></div></details></div><div class="table-wrap" tabindex="0" role="region" aria-label="${safe(c)} catalogue"><table class="table"><thead><tr><th data-key="index" data-col="0">#</th>${isStories?'<th data-key="publishYear" data-col="1">Year (publish)</th>':''}<th data-key="title" data-col="${1+offset}">Book title</th>${hasBn?`<th data-key="bengaliTitle" data-col="${colBn}">বাংলা নাম</th>`:''}<th data-key="author" data-col="${colAuthor}">Author</th><th data-key="language" data-col="${colLang}">Language</th><th data-key="collection" data-col="${colCollection}">Collection</th><th data-col="${colActions}">PDF actions</th></tr></thead><tbody>${arr.map((b,rowIndex)=>`<tr data-book-id="${safe(b.id)}" data-language="${safe(b.language)}" data-text="${safe([b.title,b.publishYear,b.bengaliTitle,b.author,b.language,b.category,b.collection,b.id].join(" "))}"><td class="row-index" data-col="0">${String(rowIndex+1).padStart(3,"0")}</td>${isStories?`<td data-col="1">${safe(b.publishYear||"—")}</td>`:''}<td data-col="${1+offset}"><span class="book-title">${safe(b.title)}</span></td>${hasBn?`<td class="bn-text" lang="bn" data-col="${colBn}">${safe(b.bengaliTitle||"—")}</td>`:''}<td data-col="${colAuthor}">${safe(b.author||"—")}</td><td data-col="${colLang}">${safe(b.language)}</td><td data-col="${colCollection}">${safe(b.collection)}</td><td class="book-actions" data-col="${colActions}">${b.detailsUrl ? `<a class="action" href="${safe(b.detailsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Book details for ${safe(b.title)} (opens in a new tab)">Book details</a>` : actionIcons(b.path,b.title)}</td></tr>`).join("")}</tbody></table></div></section>`}).join("");
- document.querySelectorAll(".local-search").forEach(inp=>inp.addEventListener("input",()=>localFilter(inp)));
- document.querySelectorAll(".clear-local").forEach(btn=>btn.addEventListener("click",()=>{const i=btn.parentElement.querySelector("input");i.value="";localFilter(i)}));
- document.querySelectorAll(".column-menu").forEach(menu=>{const table=menu.closest(".category-card").querySelector("table"),options=menu.querySelector(".column-options");[...table.tHead.rows[0].cells].forEach((th,index)=>{const label=th.textContent.trim()||`Column ${index+1}`,id=`col-${Math.random().toString(36).slice(2)}`;const item=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=true;check.dataset.col=String(index);check.id=id;item.htmlFor=id;item.append(check,document.createTextNode(label));options.append(item);check.addEventListener("change",()=>{table.querySelectorAll(`[data-col="${index}"]`).forEach(cell=>cell.hidden=!check.checked)})});menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll(".column-menu").forEach(other=>{if(other!==menu)other.open=false})})});
- document.querySelectorAll("th[data-key]").forEach(th=>{
-   const button=document.createElement("button");
-   button.type="button";button.className="table-sort";button.textContent=th.textContent;
-   th.replaceChildren(button);button.addEventListener("click",()=>sortTable(th));
+ $("#catalogue").innerHTML=cats.map(c=>{const arr=books.filter(b=>b.category===c);const slug=c.toLowerCase().replace(/[^a-z0-9]+/g,"-");const isStories=c==="Stories",hasBn=arr.some(b=>b.language==="Bengali"),offset=isStories?1:0;const colBn=2+offset,colAuthor=(hasBn?3:2)+offset,colLang=(hasBn?4:3)+offset,colCollection=(hasBn?5:4)+offset,colActions=(hasBn?6:5)+offset;return `<section class="card category-card" id="collection-${safe(slug)}" data-category="${safe(c)}"><div class="section-head"><div><div class="eyebrow">COLLECTION</div><h3>${safe(c)}</h3></div><span class="count">${arr.length} books</span></div><div class="table-wrap"><table class="table"><thead><tr><th data-key="index" data-col="0">#</th>${isStories?'<th data-key="publishYear" data-col="1">Year (publish)</th>':''}<th data-key="title" data-col="${1+offset}">Book title</th>${hasBn?`<th data-key="bengaliTitle" data-col="${colBn}">বাংলা নাম</th>`:''}<th data-key="author" data-col="${colAuthor}">Author</th><th data-key="language" data-col="${colLang}">Language</th><th data-key="collection" data-col="${colCollection}">Collection</th><th data-col="${colActions}">PDF actions</th></tr></thead><tbody>${arr.map((b,rowIndex)=>`<tr data-book-id="${safe(b.id)}" data-language="${safe(b.language)}" data-collection="${safe(b.collection)}" data-text="${safe([b.title,b.publishYear,b.bengaliTitle,b.author,b.language,b.category,b.collection,b.id].join(" "))}"><td class="row-index" data-col="0">${String(rowIndex+1).padStart(3,"0")}</td>${isStories?`<td data-col="1">${safe(b.publishYear||"—")}</td>`:''}<td data-col="${1+offset}"><span class="book-title">${safe(b.title)}</span></td>${hasBn?`<td class="bn-text" lang="bn" data-col="${colBn}">${safe(b.bengaliTitle||"—")}</td>`:''}<td data-col="${colAuthor}">${safe(b.author||"—")}</td><td data-col="${colLang}">${safe(b.language)}</td><td data-col="${colCollection}">${safe(b.collection)}</td><td class="book-actions" data-col="${colActions}">${b.detailsUrl ? `<a class="action" href="${safe(b.detailsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Book details for ${safe(b.title)} (opens in a new tab)">Book details</a>` : actionIcons(b.path,b.title)} <button class="action" type="button" data-library-favorite="${safe(b.detailsUrl||viewUrl(b.path))}" data-library-title="${safe(b.title)}" aria-label="Favorite ${safe(b.title)}" aria-pressed="false">☆</button></td></tr>`).join("")}</tbody></table></div></section>`}).join("");
+ document.querySelectorAll(".category-card").forEach(card=>{
+  const table=card.querySelector("table"),rows=[...table.tBodies[0].rows];
+  const grid=FoundationTables.mount(table,{key:"books:"+card.dataset.category,caption:card.dataset.category+" catalogue",
+   matchSearch:(row,q)=>matchesQuery({dataset:{text:row.searchText,bookId:row.recordId}},q),
+   decorateCell:(cell,q)=>highlightCell(cell,q||$("#global-search").value)});
+  bookTables.set(card,{grid,rows});
  });
- document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));$("#category").value=btn.dataset.category;apply();if(btn.dataset.category)document.querySelector(`.category-card[data-category="${CSS.escape(btn.dataset.category)}"]`)?.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}));
+ document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));selectedCollection=btn.dataset.bookCollection||"";$("#category").value=btn.dataset.category;apply();if(btn.dataset.category)document.querySelector(`.category-card[data-category="${CSS.escape(btn.dataset.category)}"]`)?.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}));
 }
-function highlightRow(row,q){[...row.cells].forEach(td=>{if(!td.classList.contains("book-actions")){const target=td.querySelector(".book-title")||td;target.innerHTML=markText(target.textContent,q)}})}
-function localFilter(){apply()}
-function sortTable(th){const table=th.closest("table"),idx=[...th.parentElement.children].indexOf(th),body=table.tBodies[0],asc=!th.classList.contains("asc");table.querySelectorAll("th").forEach(h=>{h.classList.remove("asc","desc");h.removeAttribute("aria-sort")});th.classList.add(asc?"asc":"desc");th.setAttribute("aria-sort",asc?"ascending":"descending");[...body.rows].sort((a,b)=>a.cells[idx].textContent.localeCompare(b.cells[idx].textContent,undefined,{numeric:true,sensitivity:"base"})*(asc?1:-1)).forEach(r=>body.appendChild(r))}
+const bookTables=new Map();
+let selectedCollection="";
+function highlightCell(cell,q){
+ if(!q||cell.classList.contains("book-actions"))return;
+ const target=cell.querySelector(".book-title,.ft-cell-pill")||cell;
+ target.innerHTML=markText(target.textContent,q);
+}
 function matchesQuery(row,query){
  const value=query.trim().normalize("NFC");
  if(!value)return true;
  if(/^[A-Z]{3}-[A-Z]{2}-\d{3}$/i.test(value))return row.dataset.bookId.toUpperCase()===value.toUpperCase();
  return score(row.dataset.text.normalize("NFC"),value)>=.48;
 }
-function apply(){const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;$("#reset").disabled=!(q||lang||cat||[...document.querySelectorAll(".local-search")].some(input=>input.value));let n=0;document.querySelectorAll(".category-card").forEach(card=>{let visible=0,baseVisible=0;const local=card.querySelector(".local-search").value;card.querySelectorAll("tbody tr").forEach(row=>{const base=(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&matchesQuery(row,q);const ok=base&&matchesQuery(row,local);row.hidden=!ok;if(base)baseVisible++;if(ok){visible++;n++}highlightRow(row,local||q)});card.hidden=baseVisible===0;card.querySelector(".local-count").textContent=visible+" shown"});$("#status").textContent=`Showing ${n} of ${books.length} books${q?" · fuzzy search active":""}`}
+function apply(){
+ const q=$("#global-search").value,lang=$("#language").value,cat=$("#category").value;
+ $("#reset").disabled=!(q||lang||cat||selectedCollection);
+ let count=0;
+ for(const [card,{grid,rows}] of bookTables){
+  const shown=rows.filter(row=>(!lang||row.dataset.language===lang)&&(!cat||card.dataset.category===cat)&&(!selectedCollection||row.dataset.collection===selectedCollection)&&matchesQuery(row,q));
+  card.hidden=!shown.length;
+  grid.replaceRows(shown);
+  count+=shown.length;
+ }
+ $("#status").textContent=`Showing ${count} of ${books.length} books${q?" · fuzzy search active":""}`;
+}
 async function readBookRecord(path){
- const response=await fetch(viewUrl(path));
+ const response=await fetch(viewUrl(path),{cache:"no-cache"});
  if(!response.ok)throw new Error("Book record could not be loaded: "+path);
  const info=await response.json();
  if(typeof info.title!=="string"||!info.title.trim()||typeof info.author!=="string")throw new Error("Invalid book record: "+path);
- const detailsUrl=new URL(info.detailsUrl);
- if(detailsUrl.protocol!=="https:")throw new Error("Invalid book details link: "+path);
- return {...record(path.replace(/\.book\.json$/i,".pdf")),title:info.title,author:info.author,language:info.language||"English",publishYear:info.publishYear||"",detailsUrl:detailsUrl.href};
+ const detailsUrl=info.detailsUrl?new URL(info.detailsUrl):null;
+ if(detailsUrl&&detailsUrl.protocol!=="https:")throw new Error("Invalid book details link: "+path);
+ return {...record(path.replace(/\.book\.json$/i,".pdf")),title:info.title,author:info.author,language:info.language||"English",publishYear:info.publishYear||"",detailsUrl:detailsUrl?.href||""};
 }
 async function loadBookRecords(tree){
  const paths=tree.filter(file=>file.type==="blob"&&/\.book\.json$/i.test(file.path)).map(file=>file.path);
@@ -450,7 +494,7 @@ async function buildCatalogue(tree){
  const entries=new Map(tree.filter(file=>file.type==="blob"&&/\.pdf$/i.test(file.path)).map(file=>[file.path,record(file.path)]));
  for(const book of await loadBookRecords(tree)){
   const hasPdf=entries.has(book.path);
-  entries.set(book.path,hasPdf?{...book,detailsUrl:""}:book);
+  if(hasPdf||book.detailsUrl)entries.set(book.path,hasPdf?{...book,detailsUrl:""}:book);
  }
  return [...entries.values()];
 }
@@ -470,42 +514,7 @@ async function init(){
  }
 }
 
-$("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";document.querySelectorAll(".local-search").forEach(i=>i.value="");apply()});
-const appearanceKey="books-library-appearance-v1";
-const appearance={theme:"dashboard",glass:true,intensity:45};
-try {
-  const saved=JSON.parse(localStorage.getItem(appearanceKey));
-  if(["dashboard","black","white"].includes(saved?.theme))appearance.theme=saved.theme;
-  if(typeof saved?.glass==="boolean")appearance.glass=saved.glass;
-  if(Number.isInteger(saved?.intensity)&&saved.intensity>=0&&saved.intensity<=100)appearance.intensity=saved.intensity;
-} catch {}
-const themeToggle=$("#theme-toggle"), appearancePanel=$("#appearance-panel");
-const glassEnabled=$("#glass-enabled"), glassIntensity=$("#glass-intensity");
-const themeOptions=[...document.querySelectorAll('input[name="library-theme"]')];
-function setAppearance(save=false){
-  const root=document.documentElement;
-  root.dataset.theme=appearance.theme==="white"?"white":"dashboard";
-  root.dataset.background=appearance.theme==="black"?"deep-black":"standard";
-  root.style.setProperty("--glass-strength",appearance.glass?appearance.intensity:0);
-  themeOptions.forEach(input=>{input.checked=input.value===appearance.theme;});
-  glassEnabled.checked=appearance.glass;
-  glassEnabled.disabled=appearance.theme==="white";
-  glassIntensity.value=appearance.intensity;
-  glassIntensity.disabled=!appearance.glass||appearance.theme==="white";
-  $("#glass-value").textContent=appearance.intensity+"%";
-  if(save){try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch{}}
-}
-function showAppearance(open){
-  appearancePanel.hidden=!open;
-  themeToggle.setAttribute("aria-expanded",String(open));
-}
-themeToggle.addEventListener("click",()=>showAppearance(appearancePanel.hidden));
-themeOptions.forEach(input=>input.addEventListener("change",()=>{if(input.checked){appearance.theme=input.value;setAppearance(true);}}));
-glassEnabled.addEventListener("change",()=>{appearance.glass=glassEnabled.checked;setAppearance(true);});
-glassIntensity.addEventListener("input",()=>{appearance.intensity=Number(glassIntensity.value);setAppearance(true);});
-document.addEventListener("click",event=>{
-  if(!appearancePanel.hidden&&!event.target.closest(".appearance"))showAppearance(false);
-});
+$("#global-search").addEventListener("input",apply);$("#language").addEventListener("change",apply);$("#category").addEventListener("change",()=>{selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===$("#category").value));apply()});$("#reset").addEventListener("click",()=>{$("#global-search").value="";$("#language").value="";$("#category").value="";selectedCollection="";document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",!b.dataset.category));apply()});
 const collectionToggle=$("#collections-toggle"), sidebar=$(".sidebar");
 function showCollections(open){
   collectionToggle.setAttribute("aria-expanded",String(open));
@@ -516,14 +525,13 @@ $("#navigation").addEventListener("click",event=>{
   if(event.target.closest(".nav-btn"))showCollections(false);
 });
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&!appearancePanel.hidden){showAppearance(false);themeToggle.focus();}
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
     event.preventDefault();$("#global-search").focus();
   }
 });
-setAppearance();
 
 
 init();
+LibraryShell.start({search:"#global-search",menu:"#collections-toggle",reset:()=>$("#reset").click(),favorites:".book-actions a[href]",explore:"#quick-navigation"});
 </script>
 </body></html>
